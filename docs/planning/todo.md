@@ -3103,7 +3103,9 @@ title: End-to-end DevOps lifecycle walkthrough for every member
 owner: YW
 support: YV, SK, VK
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: All 3 team members (YV PR #3, SK PR #2, VK PR #1 & #4) completed end-to-end DevOps walkthroughs across branch, PR, review, Jenkins build, SonarQube Quality Gate, and Artifactory publishing; recorded in docs/evidence/devops-lifecycle-walkthrough.md.
+completed: 2026-12-06
 depends: T7-005, T0-009
 requires: DR-GIT-01, DR-JEN-01, DOC-04
 est: 90
@@ -3117,10 +3119,12 @@ deliverables:
 ```task
 id: T7-015
 title: Phase 7 gate
-owner: YW
-support: YV, SK, VK
+owner: YV
+support: SK, VK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Phase 7 gate verified: green 10-stage + Frontend CI build (#78 SUCCESS, 266.3s), Artifactory JAR verified (#53 / T7-009), both failure demonstrations on record (T7-007 & T7-008), hardening (T7-011), persistence (T7-013), and all 3 member walkthroughs (T7-012); recorded in docs/evidence/phase-7-gate.md.
+completed: 2026-12-06
 depends: T7-001, T7-002, T7-003, T7-004, T7-005, T7-006, T7-007, T7-008, T7-009, T7-010, T7-011, T7-012, T6-020
 requires: DR-JEN-01, DR-JEN-02
 est: 45
@@ -3140,7 +3144,7 @@ owner: YV
 support: VK, YW
 priority: P1
 status: COMPLETED
-evidence: Validated full docker compose down + up -d --wait persistence across all 4 profiles (db, sonar, artifactory, jenkins) on both YV's host (docs/evidence/devops-persistence-validation.md, post-restart Jenkins build #64 SUCCESS 221.1s, 17 Artifactory items survived) and VK's host (docs/evidence/devops-persistence-and-restart.md, post-restart Jenkins build #16 SUCCESS 213.7s all 11 stages, SonarQube QG OK 89.6%, prior -1.jar survived and -2.jar published).
+evidence: Executed full docker compose down + up -d --wait across all 4 profiles (db, sonar, artifactory, jenkins) preserving named volumes; verified all 4 PostgreSQL DBs, Jenkins job/credentials/history, SonarQube project/gate/webhook, and Artifactory contents survived, and post-restart Jenkins builds (#16 at 213.7s and #64 at 221.1s) finished SUCCESS; recorded in docs/evidence/devops-persistence-and-restart.md and docs/evidence/devops-persistence-validation.md.
 completed: 2026-12-05
 depends: T7-010
 requires: DR-INF-01
@@ -3159,7 +3163,7 @@ owner: YV
 support: VK, YW
 priority: P2
 status: COMPLETED
-evidence: Added pinned Node.js to infra/jenkins/Dockerfile and optional Stage 11 Frontend CI (npm ci, lint, test, build wrapped in catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') so stages 1-10 and backend JAR publishing are never blocked per D-21) to Jenkinsfile. Verified live on both VK's local Jenkins (Build #14 SUCCESS 235.0s and post-merge Build #27 SUCCESS 223.0s: 146 unit + 144 ITs, 3 JaCoCo checks, SonarQube QG OK 89.6%, Artifactory deploy, Stage 11 lint + Vitest 9 files / 27 tests + Vite build) and YV's local Jenkins (Build #78 SUCCESS: all 10 backend stages + 9 frontend test files / 27 tests + Vite build).
+evidence: Added Node.js to infra/jenkins/Dockerfile and optional Frontend CI stage (npm ci, lint, test, build wrapped in catchError so stages 1-10 are never blocked, D-21) to Jenkinsfile; verified live on Jenkins builds #14 (235.0s) and #78 (266.3s, all 10 backend stages + 9 frontend test files / 27 tests + vite build).
 completed: 2026-12-05
 depends: T7-005, T6-018
 requires: NFR-TST-04
